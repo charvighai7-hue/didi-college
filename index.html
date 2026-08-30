@@ -1,0 +1,870 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Surprise For My Sister</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ecf,#caa6ff,#8ed8ff,#fff1a8);
+}
+
+/* FLOATING BACKGROUND */
+.background-hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.background-hearts span{
+    position:absolute;
+    font-size:30px;
+    animation:float 7s linear infinite;
+}
+
+.background-hearts span:nth-child(1){left:10%; animation-delay:0s;}
+.background-hearts span:nth-child(2){left:25%; animation-delay:2s;}
+.background-hearts span:nth-child(3){left:45%; animation-delay:4s;}
+.background-hearts span:nth-child(4){left:65%; animation-delay:1s;}
+.background-hearts span:nth-child(5){left:85%; animation-delay:3s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+
+/* PAGES */
+
+.page{
+    display:none;
+    min-height:100vh;
+    width:100%;
+    padding:30px;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:pageEnter 0.8s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+@keyframes pageEnter{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+
+/* CARD */
+
+.card{
+    width:min(800px,90%);
+    padding:45px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 50px rgba(0,0,0,0.2);
+    border:3px solid white;
+}
+
+
+/* HEADINGS */
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+    color:#ff3f8e;
+    text-shadow:3px 3px 0 white;
+}
+
+h2{
+    font-size:30px;
+    color:#6b3db7;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.7;
+    color:#333;
+    margin:15px;
+}
+
+
+/* BUTTONS */
+
+button{
+    border:none;
+    padding:15px 35px;
+    margin:15px 8px;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    background:linear-gradient(45deg,#ff4f9a,#a84dff);
+    color:white;
+    box-shadow:0 8px 20px rgba(255,50,150,0.35);
+}
+
+button:hover{
+    transform:scale(1.12) rotate(-2deg);
+    box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+
+/* PAGE 1 YES / NO */
+
+.question{
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+
+/* TIMER */
+
+#timer{
+    font-size:150px;
+    font-weight:bold;
+    color:#ff3f8e;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+
+/* MISS LIST */
+
+.miss-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.miss-item{
+    padding:15px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.75);
+    font-size:17px;
+    animation:wiggle 3s infinite;
+}
+
+@keyframes wiggle{
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(2deg);
+    }
+}
+
+
+/* LETTER */
+
+.letter{
+    text-align:left;
+    background:#fff9f3;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    transform:rotate(-1deg);
+}
+
+.letter p{
+    font-family:cursive;
+    font-size:21px;
+}
+
+
+/* HEART GAME */
+
+.heart-area{
+    position:relative;
+    height:350px;
+    margin-top:20px;
+}
+
+.heart{
+    position:absolute;
+    font-size:55px;
+    cursor:pointer;
+    animation:heartFloat 3s infinite ease-in-out;
+    transition:0.2s;
+}
+
+.heart:hover{
+    transform:scale(1.3);
+}
+
+@keyframes heartFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+
+/* POP EFFECT */
+
+.pop{
+    animation:popHeart 0.4s forwards;
+}
+
+@keyframes popHeart{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(2);
+        opacity:0;
+    }
+}
+
+
+/* KISSES */
+
+.kiss{
+    position:fixed;
+    top:-50px;
+    font-size:40px;
+    animation:fall 5s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+
+/* SPECIAL TEXT */
+
+.big-love{
+    font-size:70px;
+    animation:lovePulse 1.5s infinite;
+}
+
+@keyframes lovePulse{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    h1{
+        font-size:36px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+    p{
+        font-size:17px;
+    }
+
+    .card{
+        padding:25px 15px;
+    }
+
+    .miss-list{
+        grid-template-columns:1fr;
+    }
+
+    #timer{
+        font-size:110px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="background-hearts">
+    <span>💗</span>
+    <span>✨</span>
+    <span>💖</span>
+    <span>🌸</span>
+    <span>💕</span>
+</div>
+
+
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="card">
+
+<h1 class="question">Heyyy! I Have Something Special For You...</h1>
+
+<p>
+Are you ready to see the little surprise your favourite sister made for you?
+</p>
+
+<h2>Are you ready?</h2>
+
+<button onclick="showPage(2)">YESSS!</button>
+
+<button onclick="showPage(9)">No 🙄</button>
+
+</div>
+
+</div>
+
+
+
+<!-- NO PAGE -->
+
+<div class="page" id="page9">
+
+<div class="card">
+
+<h1>EXCUSE ME?! 😭</h1>
+
+<p>
+So you're seriously saying you don't want to see the surprise I made especially for you?
+</p>
+
+<p>
+Wow. My heart is officially offended.
+</p>
+
+<h2>Go back and choose YES. Immediately.</h2>
+
+<button onclick="showPage(1)">Okay Okay, YES 😭</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 2 TIMER -->
+
+<div class="page" id="page2">
+
+<div class="card">
+
+<h1>Wait for it...</h1>
+
+<p>Something special is loading for my favourite person.</p>
+
+<div id="timer">3</div>
+
+<p id="timerText">Get ready...</p>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<div class="card">
+
+<h1>Don't Go Too Far From Me.</h1>
+
+<p>
+College is going to bring you so many new people, new places,
+new adventures and a completely new life.
+</p>
+
+<p>
+And I am genuinely so happy for you...
+but please don't become so busy that you forget your annoying little sister.
+</p>
+
+<p>
+You can grow, change, achieve everything you dream of...
+just keep a tiny little space for me in your new life too.
+</p>
+
+<h2>
+No matter where you go, you're still stuck with me.
+</h2>
+
+<button onclick="showPage(4)">Next →</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<div class="card">
+
+<h1>Things I'm Going To Miss The Most</h1>
+
+<div class="miss-list">
+
+<div class="miss-item">Our random conversations about absolutely nothing</div>
+
+<div class="miss-item">Annoying you when you're already annoyed</div>
+
+<div class="miss-item">Our silly arguments and dramatic fights</div>
+
+<div class="miss-item">Laughing at the dumbest things together</div>
+
+<div class="miss-item">Coming to you whenever I need help</div>
+
+<div class="miss-item">Having someone to gossip with</div>
+
+<div class="miss-item">Your reactions when I do something stupid</div>
+
+<div class="miss-item">Knowing you're always somewhere nearby</div>
+
+<div class="miss-item">Our inside jokes that nobody else understands</div>
+
+<div class="miss-item">Being able to bother you whenever I want</div>
+
+</div>
+
+<button onclick="showPage(5)">Next →</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 5 LETTER -->
+
+<div class="page" id="page5">
+
+<div class="card">
+
+<h1>A Little Letter For You</h1>
+
+<div class="letter">
+
+<p>
+Dear Sister,
+</p>
+
+<p>
+I don't think I say this enough, but I love you more than you probably realise.
+</p>
+
+<p>
+You've been such a huge part of my life. You've been someone I can annoy,
+laugh with, fight with, depend on and still love no matter what.
+</p>
+
+<p>
+Even when we argue, even when we irritate each other, even when we pretend
+we don't care — you will always be one of the most important people in my life.
+</p>
+
+<p>
+I'm so proud of the person you're becoming. College is a brand-new chapter,
+and I know you're going to do amazing things.
+</p>
+
+<p>
+Just remember that wherever life takes you, there will always be one very
+annoying person here who loves you endlessly.
+</p>
+
+<p>
+Love you forever and ever,
+<br>
+Your favourite sister.
+</p>
+
+</div>
+
+<button onclick="showPage(6)">Next →</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 6 HEART GAME -->
+
+<div class="page" id="page6">
+
+<div class="card">
+
+<h1>Okay, One Tiny Challenge!</h1>
+
+<p>Pop all 8 hearts to unlock your surprise!</p>
+
+<h2 id="heartCount">Hearts left: 8</h2>
+
+<div class="heart-area">
+
+<span class="heart" style="left:5%; top:10%;" onclick="popHeart(this)">❤️</span>
+
+<span class="heart" style="left:25%; top:55%;" onclick="popHeart(this)">💖</span>
+
+<span class="heart" style="left:45%; top:20%;" onclick="popHeart(this)">💕</span>
+
+<span class="heart" style="left:70%; top:50%;" onclick="popHeart(this)">💗</span>
+
+<span class="heart" style="left:85%; top:10%;" onclick="popHeart(this)">❤️</span>
+
+<span class="heart" style="left:15%; top:80%;" onclick="popHeart(this)">💖</span>
+
+<span class="heart" style="left:55%; top:75%;" onclick="popHeart(this)">💕</span>
+
+<span class="heart" style="left:80%; top:80%;" onclick="popHeart(this)">💗</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 6B LOVE -->
+
+<div class="page" id="page10">
+
+<div class="card">
+
+<h1 class="big-love">I LOVE YOUUUU!</h1>
+
+<h2>
+More than words can explain.
+</h2>
+
+<p>
+You popped every heart, but unfortunately for you,
+there are still approximately a billion more hearts I could give you.
+</p>
+
+<button onclick="showPage(7)">Continue →</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 7 -->
+
+<div class="page" id="page7">
+
+<div class="card">
+
+<h1>Thank You For Everything</h1>
+
+<p>
+Thank you for taking care of me in ways you probably don't even realise.
+</p>
+
+<p>
+Thank you for loving me, protecting me, helping me and treating me
+like your little babydoll and princess.
+</p>
+
+<p>
+Honestly, you're not just my sister.
+</p>
+
+<h2>
+You're basically my second mother.
+</h2>
+
+<p>
+And even though I may not always say it properly...
+I appreciate every little thing you do for me.
+</p>
+
+<h1>I Love You So Much.</h1>
+
+<button onclick="showPage(8)">Next →</button>
+
+</div>
+
+</div>
+
+
+
+<!-- PAGE 8 -->
+
+<div class="page" id="page8">
+
+<div class="card">
+
+<h1>Please Don't Go...</h1>
+
+<p>
+Okay, I know you're not actually disappearing forever.
+</p>
+
+<p>
+You're just beginning a new journey, meeting new people
+and moving towards everything you've dreamed about.
+</p>
+
+<p>
+But still...
+</p>
+
+<h2>
+Can you promise me that no matter how much your life changes,
+we'll always stay us?
+</h2>
+
+<p>
+Go achieve everything. Go make memories. Go become successful.
+Just remember to come back and tell me every single detail.
+</p>
+
+<h1>
+I Love You. Always.
+</h1>
+
+<button onclick="showPage(1)">Replay The Surprise 💖</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* PAGE NAVIGATION */
+
+function showPage(number){
+
+    let pages=document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page"+number).classList.add("active");
+
+
+    /* START TIMER */
+
+    if(number==2){
+        startTimer();
+    }
+
+
+    /* START KISSES */
+
+    if(number==10){
+        startKisses();
+    }
+
+}
+
+
+
+/* 3 SECOND TIMER */
+
+let timerStarted=false;
+
+function startTimer(){
+
+    if(timerStarted){
+        return;
+    }
+
+    timerStarted=true;
+
+    let time=3;
+
+    document.getElementById("timer").innerHTML=time;
+
+    let countdown=setInterval(function(){
+
+        time--;
+
+        document.getElementById("timer").innerHTML=time;
+
+        if(time<=0){
+
+            clearInterval(countdown);
+
+            document.getElementById("timer").innerHTML="✨";
+
+            document.getElementById("timerText").innerHTML=
+            "Okay... now you can see it!";
+
+            setTimeout(function(){
+
+                showPage(3);
+
+            },1000);
+
+        }
+
+    },1000);
+
+}
+
+
+
+/* HEART POPPING GAME */
+
+let heartsLeft=8;
+
+function popHeart(heart){
+
+    if(heart.classList.contains("pop")){
+        return;
+    }
+
+    heart.classList.add("pop");
+
+    heartsLeft--;
+
+    document.getElementById("heartCount").innerHTML=
+    "Hearts left: "+heartsLeft;
+
+    setTimeout(function(){
+
+        heart.style.display="none";
+
+    },400);
+
+
+    if(heartsLeft==0){
+
+        setTimeout(function(){
+
+            showPage(10);
+
+        },800);
+
+    }
+
+}
+
+
+
+/* FALLING KISSES */
+
+function startKisses(){
+
+    for(let i=0;i<35;i++){
+
+        setTimeout(function(){
+
+            let kiss=document.createElement("div");
+
+            kiss.className="kiss";
+
+            kiss.innerHTML="💋";
+
+            kiss.style.left=Math.random()*100+"vw";
+
+            kiss.style.fontSize=
+            (25+Math.random()*35)+"px";
+
+            document.body.appendChild(kiss);
+
+
+            setTimeout(function(){
+
+                kiss.remove();
+
+            },5000);
+
+        },i*150);
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+</html>
+```
